@@ -16,8 +16,7 @@ In Claude Code:
 Or from a shell: `claude plugin marketplace add midas/claude-skills`, then
 `claude plugin install jh@midas`.
 
-The repo is private, so Claude Code clones it with your own git access: an SSH
-key in your agent, or `gh auth login` followed by `gh auth setup-git`.
+The repo is public, so installing needs no GitHub sign-in.
 
 Updates arrive when `version` in `plugins/jh/.claude-plugin/plugin.json` changes.
 Get them with `/plugin marketplace update midas`, or turn on auto-update for the
@@ -43,5 +42,20 @@ show up as commands of the same name.
 - Refer to files shipped with the plugin through `${CLAUDE_PLUGIN_ROOT}` (the plugin's root) or
   `${CLAUDE_SKILL_DIR}` (the skill's own folder), never through `~/.claude/skills/...`. Claude Code
   fills these in inside `SKILL.md`; they are not exported to shell commands.
-- Keep personal details out: names, usernames, account-specific tokens and machine paths.
 - Check the plugin before merging: `claude plugin validate plugins/jh`.
+
+## Scrub every skill before it lands here
+
+This repo is public. Before a skill is promoted, take out:
+
+- **Infrastructure details:** hostnames, IP addresses, SSH ports and users, server and database
+  names, registry paths, and the names of env files that hold secrets. Read them from the project
+  at run time instead (for example the port `bin/push-orchestration` sets).
+- **Accounts and people:** GitHub and machine usernames, email addresses, and the names of
+  clients, providers or staff.
+- **Product and business details:** real features of a company's product, issue and PRD numbers,
+  prices, fees and accounting ids. Use made-up examples.
+- **Anything secret,** which should never have been in a skill: tokens, keys, passwords.
+
+Server provisioning and hardening skills don't come here at all: they stay personal in the
+dotfiles. Skills for one project belong in that project's own `.claude/skills/`.
