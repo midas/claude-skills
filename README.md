@@ -22,6 +22,20 @@ Updates arrive when `version` in `plugins/jh/.claude-plugin/plugin.json` changes
 Get them with `/plugin marketplace update midas`, or turn on auto-update for the
 marketplace under `/plugin` › Marketplaces.
 
+## What's in it
+
+- **Releasing and deploying** (projects with `_<env>/docker-compose.yml` pins): `bump`, `release`,
+  `promote`, `hotfix`, `versions`, `release-notes`. Their scripts are in `plugins/jh/lib/deploy/`.
+- **PRDs and issues:** `write-a-prd`, `grill-me`, `prd-to-issues`, `prd-to-plan`,
+  `prd-to-test-plan`, `prd-work`, `prd-tdd`, `prd-close`, `prd-merge`, `prd-create-issue`,
+  `gh-create-issue`, `gh-issues-tdd`, `local-issues-tdd`, `gh-pr-create`, `gh-pr-merge`,
+  `triage-issue`.
+- **Writing code:** `tdd`, `clean-project`, `improve-codebase-architecture`,
+  `ubiquitous-language`, `ex-commit`.
+- **New Elixir/Phoenix umbrellas:** `ex-scaffold-umbrella`, `ex-scaffold-umbrella-app`,
+  `ex-scaffold-auth`, `ex-scaffold-jobs`.
+- **Skills themselves:** `write-a-skill`.
+
 ## A skill lives in one place
 
 A skill is kept in exactly one place at a time. Two copies drift apart, and both
