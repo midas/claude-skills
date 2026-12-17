@@ -34,8 +34,9 @@ show up as commands of the same name.
 - **Shared skills live here.** Change one on a branch, and try it with
   `claude --plugin-dir plugins/jh`, which loads the plugin from this clone for that session.
   Merging to `main` with a `version` bump is the release.
-- **Promoting a draft** moves its folder here as `plugins/jh/skills/<name>/` (dropping the prefix)
-  and deletes the dotfiles copy in the same sitting.
+- **Promoting a draft** copies its folder here as `plugins/jh/skills/<name>/` (dropping the
+  prefix). The dotfiles copy is deleted only when the release holding it is published and being
+  installed, never before: until then the dotfiles copy is the only working one.
 
 ## Writing a skill for the plugin
 
