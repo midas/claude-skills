@@ -1,0 +1,8 @@
+{
+  "name": "jh",
+  "version": "0.1.0",
+  "description": "Release, deploy, PRD, TDD and scaffolding skills for Elixir/Phoenix umbrella projects.",
+  "author": {
+    "name": "Jason Harrelson"
+  }
+}

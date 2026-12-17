@@ -1,0 +1,16 @@
+{
+  "name": "midas",
+  "owner": {
+    "name": "Jason Harrelson"
+  },
+  "metadata": {
+    "description": "Development skills for Claude Code, shared across projects."
+  },
+  "plugins": [
+    {
+      "name": "jh",
+      "source": "./plugins/jh",
+      "description": "Release, deploy, PRD, TDD and scaffolding skills for Elixir/Phoenix umbrella projects."
+    }
+  ]
+}
