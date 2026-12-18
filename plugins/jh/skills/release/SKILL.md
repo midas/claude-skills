@@ -52,6 +52,12 @@ through `/jh:promote`. The scripts are in `${CLAUDE_PLUGIN_ROOT}/lib/deploy/` (c
    2. `$S/deploy.sh staging X.Y.Z`: it commits `Deploy X.Y.Z to staging`, saves staging's
       env files in `~/.env-history/`, pushes the release script, compose file and env
       files, releases and waits for the app.
+      If it stops with "the release on … failed", a step of the droplet's release (usually
+      a migration or seed) crashed even if the app came up: staging is pinned to the tag
+      but not fully released. Stop and report the error it printed. Fix forward: fix the
+      cause on `main` and make a new release (a re-run resumes at the bump); never move
+      the tag. To see the failure again, re-run the step on the droplet, for example
+      `docker compose run --rm -T release_tasks bin/migrate_domain`.
    3. `bin/check-staging`, if the project has it.
    4. **Release notes:** run `/jh:release-notes X.Y.Z staging`. It drafts the
       release-channel post, or reuses notes already saved for the tag. It asks before
