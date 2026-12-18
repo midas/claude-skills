@@ -94,9 +94,22 @@ if $rollback && [ -n "${remotes// /}" ]; then
 fi
 
 say "Releasing on $host"
-run on_env "$env" '~/bin/release --no-follow'
+if $dry; then
+  echo "  would run: on_env $env ~/bin/release --no-follow"
+  say "Dry run: nothing was changed"
+  exit 0
+fi
 
-if $dry; then say "Dry run: nothing was changed"; exit 0; fi
+# The release's output is shown as it runs and kept, because a project's release script may
+# carry on past a failed step and still exit 0 (release_failed in lib.sh).
+release_log=$(mktemp)
+on_env "$env" '~/bin/release --no-follow' 2>&1 | tee "$release_log"
+release_status=${PIPESTATUS[0]}
+if failures=$(release_failed "$release_status" "$release_log"); then
+  [ -n "$failures" ] && printf '\033[0;31m%s\033[0m\n' "$failures" >&2
+  die "the release on $host failed (exit $release_status). $env's compose file already pins $tag, and the app may be running it with a migration or seed not applied. Read the error above, fix forward with a new release, and don't report this deploy as done. The full output is in $release_log"
+fi
+rm -f "$release_log"
 
 say "Waiting for the app to run $tag"
 for _ in $(seq 1 18); do

@@ -58,6 +58,11 @@ project's root. They're shared with `/jh:release` and `/jh:hotfix`.
    pages (`--no-push-nginx`). On a rollback it restores the env files the older tag ran
    with instead. Then it runs `~/bin/release --no-follow` on the droplet, and waits up to 90s for the app to run the tag without restarting.
    It takes about a minute, and prod shows its maintenance page meanwhile.
+   If it stops with "the release on … failed", a step of the release (usually a migration
+   or seed) crashed even if the app came up: stop, show the user the error it printed, and
+   don't verify or write release notes. Prod is pinned to the tag but not fully released.
+   The user chooses between fixing forward with a new release and rolling back
+   (`/jh:promote <previous tag>`, checked against the migrations as usual).
 6. **Verify:** `bin/check-prod`, if the project has it (read-only). Otherwise the
    deploy's own health wait is the check.
 7. **Release notes,** except for a rollback: run `/jh:release-notes <tag> prod <prod's

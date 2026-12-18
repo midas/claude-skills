@@ -32,6 +32,19 @@ require_deployable() {
   [ -z "$missing" ] || die "This project can't deploy unattended yet. Add:$missing"
 }
 
+# Whether a droplet release failed, from its exit status and its output (a file): a non-zero
+# exit, or a step that crashed while the release script carried on. Release scripts ported
+# from older projects don't check their `docker compose` steps, so a failed migration still
+# ends "Release deployed and started" with exit 0: the output is the only witness. It looks
+# for an Elixir crash at the start of a line (`** (MatchError) …`, how a failing
+# bin/migrate_domain or seed dies) and Docker's own errors. Prints the lines that matched.
+release_failed() { # exit-status output-file
+  local status="$1" log="$2" found
+  found=$(grep -nE '^\*\* \(|^Error response from daemon|^Error: |no such service' "$log" | head -5)
+  [ -n "$found" ] && printf '%s\n' "$found"
+  [ "$status" -ne 0 ] || [ -n "$found" ]
+}
+
 has_env() { [ -f "_$1/docker-compose.yml" ]; }
 
 # Release tags are X.Y.Z, or vX.Y.Z in projects that tag that way.
