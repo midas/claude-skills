@@ -50,6 +50,12 @@ account's `GH_TOKEN` (`GH_TOKEN=$(gh auth token --user <that account>)`).
    - **Change something:** change the draft, run `post` again, show it and ask again.
    - **Don't save:** still hand over the post. Say the next post for this tag gets a fresh draft
      that may not match this one, and that a prod post can't be built until it's saved.
+6. **Put saved notes in the app,** when the project has `bin/upload-release-notes`: run it from the
+   project's root after any `put` in steps 3 to 5, once all are saved. The yes to saving covers it.
+   Run it for a prod post too, even when every release's notes were already saved, in case an
+   earlier upload was missed. Skip it when none of the covered releases has saved notes. If it
+   fails, the notes are still saved and the release isn't blocked: report the error, and that the
+   app won't show these notes until the script has run.
 
 ## Drafting a release's notes
 
